@@ -1,2 +1,26 @@
-<!DOCTYPE html><html lang="ru" data-astro-cid-lcdefpme><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>NAV'</title><meta name="robots" content="noindex"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><style>html{color:#ede6d6;background:#0e0b09;font-family:system-ui,sans-serif}a[data-astro-cid-lcdefpme]{color:#d9a55a}
+<!DOCTYPE html><html lang="ru" data-astro-cid-lcdefpme><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>NAV'</title><meta name="robots" content="noindex"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><script>
+			(function () {
+				var lang = "";
+				try {
+					var saved = localStorage.getItem("nav.lang");
+					if (saved === "ru" || saved === "en") lang = saved;
+				} catch (e) {}
+				if (!lang) {
+					var list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""];
+					for (var i = 0; i < list.length; i++) {
+						var code = String(list[i] || "").toLowerCase();
+						if (code === "ru" || code.indexOf("ru-") === 0) {
+							lang = "ru";
+							break;
+						}
+						if (code === "en" || code.indexOf("en-") === 0) {
+							lang = "en";
+							break;
+						}
+					}
+				}
+				if (!lang) lang = "ru";
+				location.replace("/" + lang + "/" + location.search + location.hash);
+			})();
+		</script><style>html{color:#ede6d6;background:#0e0b09;font-family:system-ui,sans-serif}a[data-astro-cid-lcdefpme]{color:#d9a55a}
 </style></head><body data-astro-cid-lcdefpme><p data-astro-cid-lcdefpme>NAV' · <a href="/ru/" data-astro-cid-lcdefpme>Русский</a> · <a href="/en/" data-astro-cid-lcdefpme>English</a></p></body></html>
