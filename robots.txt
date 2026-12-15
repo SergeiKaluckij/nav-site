@@ -1,0 +1,5 @@
+# Everything is open: the account pages carry noindex themselves (a Disallow here would hide that tag from the robots)
+User-agent: *
+Allow: /
+
+Sitemap: https://nav.v0rtex.online/sitemap.xml
